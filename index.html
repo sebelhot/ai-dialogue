@@ -3,285 +3,1347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>《罗密欧与朱丽叶》改写 · 文艺复兴思想笔记</title>
-<meta name="description" content="关于《罗密欧与朱丽叶》改写可用的文艺复兴思想资源，与 18 世纪启蒙学说的对照。">
+<title>《罗密欧与朱丽叶》改写 · 文艺复兴思想与史料对话记录</title>
+<meta name="description" content="关于《罗密欧与朱丽叶》改写的一次对话：文艺复兴思想资源、皮科、瓦拉、情节结构、意大利城市史料、时代背景与婚姻监护权。">
 <style>
   :root {
-    --bg: #f7f6f3;
-    --panel: #ffffff;
-    --ink: #1f2328;
-    --ink-soft: #57606a;
-    --line: #e3e0d8;
+    --paper: #fbfaf7;
+    --ink: #1d2024;
+    --muted: #6d7480;
+    --rule: #e4e0d7;
     --accent: #8a2f3b;
-    --accent-soft: #f5e9e9;
-    --user-bg: #eef1f6;
-    --assistant-bg: #ffffff;
-    --radius: 14px;
+    --soft: #f3f0ea;
+    --q-bg: #f4f1ea;
+    --panel: #ffffff;
+    --accent-soft: #f7eaec;
+    --radius: 12px;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14161a;
+      --paper: #16181c;
+      --ink: #e7e5e0;
+      --muted: #9aa1ac;
+      --rule: #2b2f36;
+      --accent: #d98d99;
+      --soft: #1e2126;
+      --q-bg: #1e2126;
       --panel: #1b1e24;
-      --ink: #e6e6e6;
-      --ink-soft: #9aa4b2;
-      --line: #2c313a;
-      --accent: #e08a96;
-      --accent-soft: #2a1f22;
-      --user-bg: #1f2530;
-      --assistant-bg: #1b1e24;
+      --accent-soft: #2e2226;
     }
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
-                 "Microsoft YaHei", "Source Han Sans SC", system-ui, -apple-system,
-                 "Segoe UI", Roboto, sans-serif;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+                 "Source Han Sans SC", "Microsoft YaHei", system-ui,
+                 -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 16px;
-    line-height: 1.75;
+    line-height: 1.85;
+    letter-spacing: .01em;
   }
 
-  .wrap {
-    max-width: 780px;
+  .page {
+    max-width: 820px;
     margin: 0 auto;
-    padding: 28px 20px 64px;
+    padding: 56px 24px 80px;
   }
 
-  /* 极简页眉：只留一行标题，聊天记录紧接其下 */
-  header.page {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    padding-bottom: 16px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--line);
+  /* 页眉 */
+  .head {
+    margin: 0 0 40px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
   }
 
   h1 {
-    font-size: .95rem;
-    font-weight: 650;
-    letter-spacing: .01em;
-    margin: 0;
-    color: var(--ink);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 6px;
   }
 
-  .meta {
+  .date {
+    margin: 0;
     font-size: .76rem;
-    color: var(--ink-soft);
-    margin: 0;
-    letter-spacing: .02em;
+    color: var(--muted);
+    letter-spacing: .04em;
   }
 
-  .turn {
-    display: grid;
-    grid-template-columns: 38px 1fr;
-    gap: 12px;
-    margin: 0 0 26px;
+  /* 对话 */
+  .turn { margin: 0 0 2.8rem; }
+
+  .q, .a {
+    position: relative;
+    margin-left: 46px;
+    border-radius: var(--radius);
   }
 
-  .avatar {
-    width: 38px;
-    height: 38px;
+  .q::before, .a::before {
+    position: absolute;
+    left: -46px;
+    top: 0;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: .78rem;
-    font-weight: 700;
-    user-select: none;
-    border: 1px solid var(--line);
-  }
-
-  .turn.user .avatar { background: var(--user-bg); color: var(--ink-soft); }
-  .turn.assistant .avatar { background: var(--accent-soft); color: var(--accent); }
-
-  .who {
     font-size: .72rem;
-    letter-spacing: .08em;
-    color: var(--ink-soft);
-    margin: 3px 0 7px;
     font-weight: 600;
+    letter-spacing: 0;
   }
 
-  .bubble {
-    background: var(--assistant-bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px 20px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+  .q {
+    margin: 0 0 12px 46px;
+    padding: 10px 15px;
+    background: var(--q-bg);
   }
 
-  .turn.user .bubble {
-    background: var(--user-bg);
-    border-color: transparent;
-    box-shadow: none;
-    padding: 12px 18px;
+  .q::before {
+    content: "你";
+    color: var(--muted);
+    background: var(--q-bg);
   }
 
-  .bubble > :first-child { margin-top: 0; }
-  .bubble > :last-child { margin-bottom: 0; }
+  .a {
+    margin: 0 0 0 46px;
+    padding: 18px 22px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+  }
 
-  p { margin: 0 0 .85em; }
+  .a::before {
+    content: "AI";
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .q p { margin: 0; }
+
+  .q .num, .q .label { display: none; }
+
+  .a > :first-child { margin-top: 0; }
+  .a > :last-child { margin-bottom: 0; }
+
+  p { margin: 0 0 1em; }
 
   h2 {
-    font-size: .78rem;
-    letter-spacing: .1em;
-    color: var(--accent);
-    margin: 1.5em 0 .55em;
-    padding-bottom: .25em;
-    border-bottom: 1px solid var(--line);
+    font-size: .95rem;
     font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--accent);
+    margin: 2.4em 0 .7em;
+    padding-bottom: .3em;
+    border-bottom: 1px solid var(--rule);
   }
 
-  ul { margin: 0 0 .85em; padding-left: 1.15em; }
-  li { margin: 0 0 .45em; }
-  li::marker { color: var(--accent); }
+  h3 {
+    font-size: .93rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 1.9em 0 .5em;
+  }
+
+  ul, ol { margin: 0 0 1em; padding-left: 1.5em; }
+  li { margin: 0 0 .5em; }
+  ul li::marker { color: var(--accent); }
+  ol li::marker { color: var(--accent); font-weight: 600; }
 
   strong { font-weight: 650; }
+  em { font-style: italic; }
 
-  .callout {
-    margin: 1.1em 0;
-    padding: 12px 16px;
-    border-left: 3px solid var(--accent);
-    background: var(--accent-soft);
-    border-radius: 0 10px 10px 0;
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2.4em 0;
+  }
+
+  blockquote {
+    margin: 1.2em 0;
+    padding: .2em 0 .2em 1.1em;
+    border-left: 3px solid var(--rule);
+    color: var(--muted);
     font-size: .95rem;
   }
 
-  .callout p:last-child { margin-bottom: 0; }
+  blockquote p { margin: 0 0 .6em; }
+  blockquote p:last-child { margin-bottom: 0; }
 
-  .quote-line {
-    margin-top: 1.2em;
-    padding-top: .9em;
-    border-top: 1px dashed var(--line);
-    color: var(--ink-soft);
-    font-size: .93rem;
+  .note {
+    margin: 1.4em 0;
+    padding: 14px 18px;
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: .95rem;
   }
+
+  .note p:last-child { margin-bottom: 0; }
+
+  /* 表格 */
+  .tbl { margin: 1.4em 0; overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  thead th {
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .06em;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
 
   code {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    font-size: .88em;
-    background: var(--user-bg);
+    font-size: .86em;
+    background: var(--soft);
     border-radius: 4px;
     padding: 1px 5px;
   }
 
-  footer.page {
-    margin-top: 40px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-size: .76rem;
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
     flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .74rem;
+    color: var(--muted);
+    letter-spacing: .04em;
   }
 
   @media (max-width: 560px) {
-    .wrap { padding: 20px 14px 48px; }
-    .turn { grid-template-columns: 30px 1fr; gap: 9px; }
-    .avatar { width: 30px; height: 30px; font-size: .7rem; }
-    .bubble { padding: 14px 15px; }
+    .page { padding: 36px 16px 56px; }
+    body { font-size: 15.5px; }
+    h1 { font-size: 1.05rem; }
+    .q, .a { margin-left: 40px; }
+    .q { margin: 0 0 10px 40px; padding: 9px 13px; }
+    .a { padding: 15px 16px; }
+    .q::before, .a::before { left: -40px; width: 28px; height: 28px; font-size: .66rem; }
+    table { font-size: .84rem; }
+    th, td { padding: 7px 9px; }
   }
 
   @media print {
     :root {
-      --bg: #fff; --panel: #fff; --ink: #000; --ink-soft: #444;
-      --line: #ccc; --accent: #000; --accent-soft: #f2f2f2;
-      --user-bg: #f7f7f7; --assistant-bg: #fff;
+      --paper: #fff; --ink: #000; --muted: #444; --rule: #ccc;
+      --accent: #000; --soft: #f4f4f4; --q-bg: #f4f4f4;
     }
-    .wrap { max-width: none; padding: 0; }
-    .bubble { box-shadow: none; }
-    .turn { break-inside: avoid; }
+    .page { max-width: none; padding: 0; }
+    .turn { break-inside: avoid; page-break-inside: avoid; }
+    a { color: #000; text-decoration: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-  <header class="page">
-    <h1>《罗密欧与朱丽叶》改写 · 文艺复兴思想笔记</h1>
-    <p class="meta">对话记录 · 2026-12-11</p>
+  <header class="head">
+    <h1>《罗密欧与朱丽叶》改写 · 对话记录</h1>
+    <p class="date">2026-12-11</p>
   </header>
 
   <main>
 
-    <article class="turn user">
-      <div class="avatar">你</div>
-      <div>
-        <div class="who">你</div>
-        <div class="bubble">
-          <p>我想写《罗密欧与朱丽叶》的改写，关于文艺复兴时期的启蒙学说有什么，简短回答我。</p>
+    <!-- ============ 1 ============ -->
+    <article class="turn" id="t1">
+      <div class="q">
+        <span class="num">01</span>
+        <span class="label">提问</span>
+        <p>我想写《罗密欧与朱丽叶》的改写，关于文艺复兴时期的启蒙学说有什么</p>
+      </div>
+
+      <div class="a">
+        <h2>先处理一个时间错位</h2>
+
+        <p>这里有个术语陷阱，先说清楚，免得改写时踩空：</p>
+
+        <ul>
+          <li><strong>文艺复兴</strong>（约 14–16 世纪）的核心是 <strong>humanism（人文主义）</strong>——人的尊严、人的可完善性、古典学术的复兴。</li>
+          <li><strong>启蒙运动</strong>（约 1685–1789）才是「启蒙学说」：理性法庭、自然权利、反教权、进步史观、社会契约。</li>
+        </ul>
+
+        <p>《罗密欧与朱丽叶》写于 1594–96 年，故事设在维罗纳。这个年代<strong>没有</strong>启蒙学说，只有它的前史：蒙田的怀疑主义、布鲁诺的无限宇宙、伽利略的新物理、伊拉斯谟与路德的自由意志之争。所以你有三条路可选：</p>
+
+        <ol>
+          <li><strong>严格历史</strong>：写人文主义，让「启蒙」以<strong>先声</strong>的形式出现——人的自我立法对命运与习俗的抵抗。</li>
+          <li><strong>有意时代错置</strong>：让「启蒙」提前两百年降临维罗纳。这本身就是个很漂亮的戏核：一个提前开明的城邦如何处死两个早熟的恋人。</li>
+          <li><strong>真搬到 18 世纪</strong>：维罗纳变成启蒙诸侯国，世仇变成两个商业家族的诉讼，神父变成百科全书派教士。</li>
+        </ol>
+
+        <p>下面按学术脉络给你可用的思想材料，每条都配上「怎么落到戏里」。</p>
+
+        <hr>
+
+        <h2>一、人的尊严与自由意志</h2>
+
+        <p><strong>原典</strong>：皮科《论人的尊严》（1486）——人没有固定位置，可以堕落为兽，也可以上升为神；伊拉斯谟《论自由意志》（1524）与路德《论意志的奴役》（1525）的对决。</p>
+
+        <p><strong>怎么用</strong>：这一条直接攻击原剧最脆弱的地方——<strong>星命</strong>。原作开场就说两个恋人「star-crossed」。如果你要人文主义进场，命运就该被降格为<strong>社会结构与习俗</strong>，悲剧不再是天意，而是「人自己做的选择」。罗密欧在赴宴前那段预感（「我灵魂里有一种不祥的预感」）可以改写为一次<strong>真正的抉择时刻</strong>：他知道会死，仍然去——不是被爱神推着，而是<strong>自由意志的示威</strong>。</p>
+
+        <h2>二、新柏拉图主义的爱</h2>
+
+        <p><strong>原典</strong>：费奇诺《论爱》（1469）、卡瓦尔坎蒂与但丁的「温柔新体」、彼特拉克式爱情诗学。核心是<strong>爱的阶梯</strong>：从肉体之美上升到灵魂之美，再到神性之美；以及 <em>furor divinus</em>（神圣迷狂）。</p>
+
+        <p><strong>怎么用</strong>：这是最好写、也最容易写俗的一条。可以设为两个层次的对照：</p>
+
+        <ul>
+          <li>罗密欧起初对罗莎琳的爱是<strong>彼特拉克式的修辞之爱</strong>——他自造痛苦，滥用矛盾修辞。这是「书本里的爱」。</li>
+          <li>对朱丽叶的爱则是<strong>费奇诺式的真爱</strong>：它让人上升，让人从画像与比喻走向行动与承担。</li>
+        </ul>
+
+        <p>于是阳台戏可以变成一场<strong>爱的认识论辩论</strong>：朱丽叶拒绝被比作太阳、月亮、星辰——她说「我不要做你诗里的比喻，我要做你的妻子」。这一句就把文艺复兴的爱情形而上学顶到了极限。</p>
+
+        <h2>三、马基雅维利式的政治</h2>
+
+        <p><strong>原典</strong>：《君主论》（1513，英译本当时只能私下流传）、《李维史论》里的<strong>城邦内乱</strong>分析。维罗纳的两大家族，历史上对应的是意大利城邦的教皇党／皇帝党（Guelph／Ghibelline）式派系。</p>
+
+        <p><strong>怎么用</strong>：把世仇从「家族荣誉」改写成<strong>派系政治经济</strong>——两家的仇恨背后是关税、地产、雇佣兵合同。亲王埃斯卡勒斯不是那个只会说「你们再闹就处死」的摆设，而是一个<strong>精于统治术的君主</strong>：他故意让两家互斗以维持平衡，最后才出手。</p>
+
+        <p>劳伦斯神父则变成最锋利的一刀：一个<strong>失败的顾问</strong>。他懂草药、懂人心、懂权术，于是用「计谋」代替「告解」，用假死药代替政治解决。全剧最马基雅维利的一句话可以是他的：「我本想用一点小小的欺骗，换一座城的和平。」</p>
+
+        <h2>四、蒙田式怀疑主义与「习俗」批判</h2>
+
+        <p><strong>原典</strong>：《随笔集》「论习俗」（I.23）、「论食人者」（I.31）。核心命题是：<strong>很多我们视为自然法则的东西，只是习俗</strong>。蒙田写「法律常被无知者维护，被不义者扭曲」。</p>
+
+        <p><strong>怎么用</strong>：这条最适合当代改写，因为它把矛头从「两个家族」转向<strong>整个城邦的默认设置</strong>。可以加一个外来者视角——一个威尼斯商人、一个旅行学者——他问出一句没人问过的话：「你们为什么恨他们？从哪一年开始的？谁签的字？」</p>
+
+        <p>这一问，世仇就露了<strong>空洞的根</strong>。这比「命运」更可怕，也更现代。</p>
+
+        <h2>五、自然哲学、医学与星象</h2>
+
+        <p><strong>原典</strong>：盖伦体液说（四液质决定气质，恋爱被解释为「血液沸腾」）、文艺复兴自然魔法与炼金术、占星决定论与新天文学的冲突。</p>
+
+        <p><strong>怎么用</strong>：这是<strong>给道具以思想</strong>的一条。假死药不是情节便利，而是<strong>自然哲学的实验</strong>：劳伦斯是个业余帕拉塞尔苏斯派，他相信可以借药剂「暂停生命」。他的失败就是一次<strong>实验伦理灾难</strong>。</p>
+
+        <p>星象也可以两用：让巴里斯或凯普莱特老爷请占星师定婚期，而罗密欧在婚礼前夜抬头看星说「这些星星不懂我」——<strong>天文学与占星术在同一个人身上分家</strong>。</p>
+
+        <h2>六、宗教改革：良心、婚约与教会法</h2>
+
+        <p><strong>原典</strong>：路德的「唯独信心」与「人人皆祭司」、特伦托会议前的婚姻法混乱（秘密婚约在教会法里长期有效）、对告解制度的争论。</p>
+
+        <p><strong>怎么用</strong>：整部戏的引擎其实是<strong>一次不合法的秘密婚礼</strong>。在宗教改革语境里，这可以写成一场真正的神学危机：</p>
+
+        <ul>
+          <li>劳伦斯主持秘密婚约，是<strong>越权</strong>，还是在替「良心」开路？</li>
+          <li>朱丽叶对父亲的反抗，是<strong>少女任性</strong>，还是「顺从人过于顺从神」的新教命题？</li>
+          <li>结局时，亲王问「谁该负责」，劳伦斯的那段长独白可以变成一场<strong>审判与自辩</strong>，而不只是剧情交代。</li>
+        </ul>
+
+        <h2>七、性别与教育</h2>
+
+        <p><strong>原典</strong>：Castiglione《廷臣论》（1528）里的「无所不能的人」、欧洲的 <strong>querelle des femmes</strong>（女性之争）、伊拉斯谟与维夫斯的教育论。</p>
+
+        <p><strong>怎么用</strong>：朱丽叶 13 岁（原作设定）被安排嫁给巴里斯，可以变成一场关于<strong>女子教育权与意志能力</strong>的辩论。让奶妈、母亲、朱丽叶三方各持一种「女性应当如何」的学说：奶妈讲身体与经验，母亲讲门第与服从，朱丽叶讲意志与判断。她最后喝下药，就是她<strong>第一次行使完整的自我立法权</strong>。</p>
+
+        <h2>八条「学说—情节」对照表</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>学说</th><th>落到哪场戏</th><th>台词形态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>皮科：人的自我塑造</td><td>罗密欧赴宴前的独白</td><td>「我不是被星推着走的」</td></tr>
+              <tr><td>费奇诺：爱的阶梯</td><td>阳台戏</td><td>拒绝比喻的辩论</td></tr>
+              <tr><td>马基雅维利：国家理由</td><td>亲王与神父的密谈</td><td>政治算计 vs 灵魂救赎</td></tr>
+              <tr><td>蒙田：习俗即暴政</td><td>外来者质问世仇</td><td>一个没人回答的问题</td></tr>
+              <tr><td>盖伦：爱是体液病</td><td>神父诊断罗密欧</td><td>医学话语消解爱情神话</td></tr>
+              <tr><td>帕拉塞尔苏斯：药剂实验</td><td>假死药准备与失败</td><td>实验记录式的独白</td></tr>
+              <tr><td>路德：良心与顺从</td><td>朱丽叶抗婚</td><td>「我顺从的是谁？」</td></tr>
+              <tr><td>女性之争</td><td>婚前训话</td><td>三种女性观的交锋</td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <h2>写作上要避开的坑</h2>
+
+        <ol>
+          <li><strong>别让人物替学说说话</strong>。文艺复兴的思想最有戏的时刻是<strong>它自相矛盾的时候</strong>：神父既信自由意志又用骗术；朱丽叶既要自主又要爱情；亲王既要秩序又要利用混乱。</li>
+          <li><strong>让思想附着在物件上</strong>：药瓶、婚戒、星盘、账簿、一封没送到的信。观念一旦有了重量，台词就不用解释。</li>
+          <li><strong>保留原作的粗野</strong>。原作并不文雅：奶妈讲荤笑话，仆人在街上比剑，乐师被催。如果全剧都变成学院辩论，就死了。</li>
+          <li><strong>给你的「启蒙」一个代价</strong>。如果提前启蒙的维罗纳要处死两个恋人，那说明<strong>理性也会杀人</strong>——这才是好戏。</li>
+        </ol>
+
+        <hr>
+
+        <p>要不要我直接给你出一版<strong>分场大纲</strong>？在那之前，我需要你先定两个档位：</p>
+
+        <ul>
+          <li><strong>历史严格度</strong>：A 严格 16 世纪 ／ B 有意时代错置 ／ C 真搬到 18 世纪</li>
+          <li><strong>核心命题</strong>：选一条主线（比如「自由意志 vs 习俗」或「爱作为认识论」），其余学说降成副线</li>
+        </ul>
+
+        <p>你定了这两项，我就能给出场次表、人物小传和关键场次的台词样张。</p>
       </div>
     </article>
 
-    <article class="turn assistant">
-      <div class="avatar">AI</div>
-      <div>
-        <div class="who">助手</div>
-        <div class="bubble">
+    <!-- ============ 2 ============ -->
+    <article class="turn" id="t2">
+      <div class="q">
+        <span class="num">02</span>
+        <span class="label">提问</span>
+        <p>皮科《论人的尊严》里面还有什么可以借鉴的语句，代表独立与自尊</p>
+      </div>
 
-          <p>先做一个术语校正：严格意义上的“启蒙运动”（Enlightenment）是 18 世纪，文艺复兴（14–17 世纪）对应的是<strong>人文主义</strong>与<strong>新柏拉图主义</strong>。两套都能用于改写，只是气质不同。按“可直接拿来用”的顺序：</p>
+      <div class="a">
+        <h2>先说一个背景，它本身就是「独立」最好的注脚</h2>
 
-          <h2>文艺复兴一侧</h2>
-          <ul>
-            <li><strong>人文主义</strong>：把重心从“来世救赎”转向“现世的人”。人的尊严、情感与幸福的正当性，正好用来对抗两家世仇所代表的封建荣誉伦理。</li>
-            <li><strong>新柏拉图主义</strong>（费奇诺、皮科）：爱是一级级上升的阶梯，从肉体之美升到灵魂，再升到神性。可直接把罗密欧的“一见钟情”写成哲学事件，而非青春期冲动。</li>
-            <li><strong>温柔新体与彼特拉克传统</strong>：爱作为精神净化与提升；同时它也是一套可被戏仿的陈词滥调——喜剧性线索由此而来。</li>
-            <li><strong>皮科《论人的尊严》</strong>：人没有固定本质，可以自我塑造。这是“自由意志 vs 星象决定论”的现成框架，给“命定的悲剧”加一个反向力矩。</li>
-            <li><strong>马基雅维利式政治现实主义</strong>：维罗纳的亲王、家族、联姻都是权力博弈。世仇不只是情绪，更是资源与面子。</li>
-            <li><strong>命运（Fortune）与天意（Providence）的张力</strong>：那个时代的人既信星象，又刚开始相信自己——悲剧的“偶然”可以被写成两种世界观的碰撞。</li>
-            <li><strong>印刷术与俗语写作</strong>：语言下移、私人情感被公开化，是“秘密婚姻”能被讲述的社会条件。</li>
-          </ul>
+        <p>《论人的尊严》（<em>Oratio de hominis dignitate</em>）写于 1486 年，原本是皮科为一场<strong>公开辩论准备的开场白</strong>。他同时印行了 900 条论题，邀请全欧洲的学者来罗马和他对辩——结果被教皇英诺森八世查禁，其中 13 条被判为异端，辩论没开成，他本人出逃。所以这篇东西是一份<strong>未能宣读的挑战书</strong>，不是一篇赞美诗。你要写「独立与自尊」，这个语境比任何一句话都好用。</p>
 
-          <h2>若你要的是 18 世纪启蒙</h2>
-          <ul>
-            <li>理性与自然法、社会契约、反封建特权、宗教宽容、教育与环境的塑造力。</li>
-            <li>用它改写，故事会从“命定的爱情悲剧”变成“两个年轻人对抗非理性制度”的启蒙寓言，代价是原剧的神秘感与诗性会被削弱。</li>
-          </ul>
+        <p>下面按「独立」的不同层次给你可用的句子。拉丁文我保留关键短语，中文是我据原文意思的转译，不是引用某个现成中译本。</p>
 
-          <div class="callout">
-            <p><strong>一句话建议：</strong>保留新柏拉图主义的“爱作为上升”，用人文主义给爱情以正当性，用马基雅维利给世仇以重量，用皮科的自由意志去撬动“命定”。</p>
-          </div>
+        <hr>
 
-          <p class="quote-line">要不要我按其中一条路线，给你写一个具体的改写方案（人物动机表 + 三幕结构）？</p>
+        <h2>一、「没有给你固定的位置」：自立法度</h2>
 
+        <blockquote>
+          <p><em>Nec certam sedem, nec propriam faciem, nec munus ullum peculiare tibi dedimus, o Adam, ut quam sedem, quam faciem, quae munera tute optaveris, ea pro voto, pro tua sententia habeas et possideas.</em></p>
+          <p>「亚当，我们没有给你固定的居所，没有给你专属于你的形貌，也没有给你任何独有的职分，为的是让你<strong>凭自己的意愿、按自己的判断</strong>，去取得并占有你所要的居所、形貌与职分。」</p>
+        </blockquote>
+
+        <p>紧接着是那半句最关键的：</p>
+
+        <blockquote>
+          <p><em>Tu, nullis angustiis coercitus, pro tuo arbitrio, in cuius manu te posui, tibi illam praefinies.</em></p>
+          <p>「其余万物的本性，都被我们订下的法则约束在既定界限之内；<strong>唯独你，不受任何界限的约束</strong>——你当凭自己的决断，为你自己划定本性的疆界。」</p>
+        </blockquote>
+
+        <p><strong>这是全篇最锋利的一句，也是最适合朱丽叶的一句。</strong>它甚至可以和凯普莱特老爷的台词直接对焊：父亲说「我已经替你定好了」，而戏的开头，上帝说「我没有替你定」。这是全剧最好的一处结构对称——<strong>「谁有权为人划定位置」</strong>。</p>
+
+        <h2>二、「你自己就是塑造者」：自我造就</h2>
+
+        <blockquote>
+          <p><em>ut qui sui ipsius quasi arbitrarius honorariusque plastes et fictor, in quam vellet imaginem se ipse fingeret.</em></p>
+          <p>「仿佛你自己就是你自己的、<strong>自由而尊荣的塑造者与陶工</strong>，可以把自己捏成你愿意的样子。」</p>
+        </blockquote>
+
+        <p>「honorarius」这个词很妙：它有「荣誉性的、自愿承担的」意思。所以这句的重点不在「你有权」，而在——<strong>塑造自己是一份荣誉性的职责</strong>。你要写自尊，从这里切入比写「我要自由」高级。</p>
+
+        <h2>三、「可上可下」：自尊的悖论</h2>
+
+        <blockquote>
+          <p><em>Poteris in inferiora quae sunt bruta degenerare; poteris in superiora quae sunt divina ex tui animi sententia regenerari.</em></p>
+          <p>「你可以堕落为下等的、野兽般的东西；你也可以凭自己心灵的决断，<strong>重生为上等的、神圣的东西</strong>。」</p>
+        </blockquote>
+
+        <p>这句不能单用，因为它带着威胁。但它恰恰是<strong>真正的自尊</strong>与自我膨胀的区别：皮科给你的尊严是可以被你自己弄丢的。改写时，这句该交给<strong>劳伦斯神父</strong>，或者交给<strong>罗密欧在杀人之后</strong>的那场戏——一个人刚做完最卑劣的事，再念「你可以堕落为兽」，杀伤力极大。</p>
+
+        <h2>四、「要什么就有什么，是什么就是什么」</h2>
+
+        <blockquote>
+          <p><em>O summum Patris liberalitatem, o summam hominis felicitatem, cui datum est, ut quod optet, id habeat; ut quod velit, id sit!</em></p>
+          <p>「啊，天父至高的慷慨！啊，人至高的幸福！<strong>他被赐予了这样的能力：他所选择的就是他所拥有的，他所意愿的就是他所是的。</strong>」</p>
+        </blockquote>
+
+        <p><em>ut quod velit, id sit</em>（愿其所是）是拉丁文里最凝练的一句。可以直接做成朱丽叶的一句台词，比如在喝药前说：「我选择的，就是我的。」——不需要解释，观众也听得懂。</p>
+
+        <h2>五、「神圣的野心」：不甘平庸</h2>
+
+        <blockquote>
+          <p><em>invadat animum sacra quaedam ambitio, ut mediocribus non contenti, ad altiora semper contendamus.</em></p>
+          <p>「愿某种<strong>神圣的野心</strong>侵入我们的心灵，使我们不满足于平庸之事，永远向上争求。」</p>
+        </blockquote>
+
+        <p><em>ambitio</em> 在拉丁文里本来是政治贬义词（拉票、钻营），皮科故意把它翻转成褒义。这就是文艺复兴式的语言策略：<strong>拿一个骂人的词，重新定义成美德</strong>。你的改写里如果有人骂朱丽叶「野心」，她可以接过这个词，自己给它下定义。</p>
+
+        <h2>六、「人是伟大的奇迹」——这句不是皮科原创</h2>
+
+        <blockquote>
+          <p><em>Magnum, o Asclepi, miraculum est homo.</em></p>
+          <p>「阿斯卡勒庇俄斯啊，人是一个伟大的奇迹。」</p>
+        </blockquote>
+
+        <p>皮科是<strong>引用</strong>赫尔墨斯·特里斯墨吉斯忒斯（《阿斯克勒庇俄斯》）。改写时若用，最好让说话者自己意识到这是引文——让一个人<strong>引用别人来赞美自己</strong>，这里面的自嘲或自矜，本身就是戏。</p>
+
+        <h2>七、「不做任何学派的奴隶」：调和的姿态即独立</h2>
+
+        <p>《论人的尊严》后半段的主旨是：柏拉图、亚里士多德、阿维森纳、阿维罗伊、卡巴拉、赫尔墨斯秘学——<strong>全都可以调和</strong>。皮科的独立不是站队，而是<strong>拒绝站队</strong>：真理不属于任何门派。</p>
+
+        <p>可用的意思大致是：<strong>「我不属于任何一方，因此我能说出双方都不敢说的话。」</strong></p>
+
+        <p>这对改写极有用：可以让朱丽叶或罗密欧在某个时刻<strong>同时拒绝蒙太古与凯普莱特</strong>——不是站到对面，而是拒绝这个二选一本身。理由不是立场，而是：两边的说法都是别人给的。</p>
+
+        <h2>八、结尾的「和平」：自尊的完成是自我超越</h2>
+
+        <p>《论人的尊严》的收束落在<strong>和平、爱与合一</strong>上：哲学把人从分散引向统一。皮科式的自尊不是自我封闭，而是要求人<strong>走出自己</strong>。</p>
+
+        <blockquote>
+          <p>大意：「愿我们被对神性之物的爱所点燃，直到我们不再是 ourselves。」</p>
+        </blockquote>
+
+        <p>这一条可以救你的结局——让朱丽叶的自尊不写成现代个人主义的胜利，而写成一种<strong>自愿的、清醒的自我交出</strong>。这两者的差别，就是「我偏要」和「我选择」的差别。</p>
+
+        <h2>句子—人物—场景对照</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>句子</th><th>给谁</th><th>放在哪</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>没有给你固定的位置</td><td>朱丽叶（内心独白）</td><td>父亲宣布婚事后，独坐房中</td></tr>
+              <tr><td>你自己就是塑造者</td><td>罗密欧</td><td>决定赴宴前</td></tr>
+              <tr><td>可上可下</td><td>劳伦斯</td><td>罗密欧杀人后，神父的责问</td></tr>
+              <tr><td>愿其所是</td><td>朱丽叶</td><td>喝药前</td></tr>
+              <tr><td>神圣的野心</td><td>朱丽叶回敬父亲或巴里斯</td><td>抗婚一场</td></tr>
+              <tr><td>伟大的奇迹</td><td>亲王或外来者（带引文意识）</td><td>全剧开场或收尸一场</td></tr>
+              <tr><td>不属于任何学派</td><td>罗密欧</td><td>在两个家族之间</td></tr>
+              <tr><td>被爱点燃</td><td>两人</td><td>结局</td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <h2>三个技术性提醒</h2>
+
+        <ol>
+          <li><strong>别让朱丽叶变成文艺复兴的演说家。</strong>皮科的长句是拉丁文修辞，舞台上撑不住。把上述任何一句压缩到<strong>八个字以内</strong>再交给她。长句留给神父和亲王——他们本来就是靠说话吃饭的人。</li>
+          <li><strong>让「无固定位置」和「已定位置」在台词上撞车</strong>：父亲说「位置已经定了」，朱丽叶答「没有谁的位置是定好的」。这一撞，比十句抒情都有效。</li>
+          <li><strong>给自由意志留一个反例。</strong>如果全剧都是「我可以塑造自己」，那就是鸡汤。要有一个角色（奶妈、母亲、巴里斯）<strong>真的没有选择权</strong>——朱丽叶的自由才有重量，也才不义。</li>
+        </ol>
+
+        <hr>
+
+        <p>要不要我按这张表，把<strong>抗婚一场</strong>写出来？那是皮科这几句话最集中的地方：父亲宣布位置，朱丽叶否认位置，母亲劝她接受位置，奶妈提醒她位置的代价。四段台词、大约一页半，可以直接看效果。</p>
       </div>
     </article>
 
-    <article class="turn user">
-      <div class="avatar">你</div>
-      <div>
-        <div class="who">你</div>
-        <div class="bubble">
-          <p>把我们的聊天记录做成一个 html，我要上传到 GitHub 上。</p>
+    <!-- ============ 3 ============ -->
+    <article class="turn" id="t3">
+      <div class="q">
+        <span class="num">03</span>
+        <span class="label">提问</span>
+        <p>瓦拉《论快乐》</p>
+      </div>
+
+      <div class="a">
+        <h2>先说版本，因为这本书有两个</h2>
+
+        <p>瓦拉这本书通称《论快乐》，1431 年初版题为 <em>De voluptate</em>；后来他改写并扩充，题为 <em>De vero falsoque bono</em>（《论真善与假善》），并加了第四卷。两版差异不小，所以我下面给的是<strong>论点与关键词</strong>，不是逐字引文——要直接引句，得对着具体校勘本（Kent Hieatt 的英译本或意大利文版），不要信二手转引。</p>
+
+        <p>有一个版本细节特别能说明瓦拉这个人：初版里代表斯多亚派的是<strong>布鲁尼</strong>（Leonardo Bruni，当时佛罗伦萨的人文主义领袖）。布鲁尼读了不高兴，于是瓦拉在修订版里把斯多亚派发言人换成了<strong>卡托内·萨科</strong>（Catone Sacco）。也就是说，他宁愿换一个人，也不改那个论点——<strong>换的是人，论点一个字都没动</strong>。这本身就是个值得学的姿态。</p>
+
+        <hr>
+
+        <h2>全书就是三种声音的对撞</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>卷</th><th>发言人</th><th>立场</th><th>在戏里对应谁</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>卷一</td><td>斯多亚派</td><td>德性是自足的善，快乐不值一提</td><td>劳伦斯神父、亲王</td></tr>
+              <tr><td>卷二</td><td>伊壁鸠鲁派</td><td>只有快乐是善，德性只是手段</td><td>奶妈、茂丘西奥</td></tr>
+              <tr><td>卷三</td><td>基督教立场</td><td>至福就是最高的快乐，身体也有份</td><td>朱丽叶</td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <p>瓦拉的真正手法在<strong>卷二</strong>：他让伊壁鸠鲁派把斯多亚派的「德性」一层层拆开，证明那不过是<strong>换了名字的快乐</strong>。到了卷三，他不是把快乐压低，而是把它<strong>抬高到神学的高度</strong>。</p>
+
+        <p><strong>这三卷的排列，就是你这个戏的价值结构。</strong>如果维罗纳只有卷一和卷二，两种声音互不相让——那么两个恋人必死，因为<strong>第三种声音在这个城里没有语法</strong>。</p>
+
+        <h2>五个可借的论点</h2>
+
+        <h3>一、德性是快乐的侍女 —— 揭穿</h3>
+
+        <p>关键词：<em>honestas</em>（体面）与 <em>voluptas</em>（快乐）的对立是假的对立。</p>
+
+        <p>瓦拉的核心论证是：你说你为荣誉而活，其实你是为<strong>被认可的快感</strong>而活；你说你为德性受苦，其实你在享受<strong>受苦带来的自我形象</strong>。于是「德性」只是快乐的一种说法，而且是<strong>最自欺的一种</strong>。</p>
+
+        <p><strong>怎么用</strong>：这一条可以直接用来炸掉两个家族的「荣誉」话语。让一个人物公开说穿：你们不是为荣誉打架，你们是为<strong>地租、面子，以及打赢时的那口气</strong>。说这话的人该是茂丘西奥，但要让他在<strong>死前</strong>说，而且要说完就死——于是没有人能反驳。这是全剧最狠的位置。</p>
+
+        <h3>二、善就是人所求的 —— 快乐不需要辩护</h3>
+
+        <p>关键词：<em>bonum est quod omnia appetunt</em>（善是万物所追求者）是经院哲学的老命题；瓦拉直接把它等同于快乐。</p>
+
+        <p>这个论证很凶：既然人人都追求善，而人实际追求的是快乐，那么快乐就是善；<strong>需要辩护的不是快乐，而是那些声称自己不追求快乐的人</strong>。</p>
+
+        <p><strong>怎么用</strong>：这是给朱丽叶的。她的台词应该<strong>越短越好</strong>，短到像陈述而不是抒情。比如父亲说「你这样做是不对的」，她答「我知道我要什么」。这一句是驳不倒的，因为驳它只能靠<strong>权力</strong>。</p>
+
+        <p>这里有个写作要点：<strong>不给理由，才显出独立</strong>。给理由的那个是在辩解，不辩解的那个才有尊严。</p>
+
+        <h3>三、荣誉与名声是假善 —— 拆解 <em>gloria</em></h3>
+
+        <p>关键词：<em>gloria</em>（声望）、<em>fama</em>（人言）。</p>
+
+        <p>瓦拉指出，追求名声的人把自己交给了<strong>别人的嘴</strong>。你越在乎荣誉，你就越不自由，因为你的自我价值由外部决定。</p>
+
+        <p><strong>怎么用</strong>：这一条同时打两种人——凯普莱特老爷（家族名声）和罗密欧（前期那个为失恋而自我表演的少年）。罗密欧对罗莎琳的「痛苦」正是 <em>fama</em> 式的：他需要有人看他痛苦。于是他后来对朱丽叶的爱，可以用一句台词来区分：</p>
+
+        <blockquote>
+          <p>「从前我爱的是有人在看；现在我只想你一个人看见我。」</p>
+        </blockquote>
+
+        <p>一句台词就把瓦拉的 <em>gloria</em> 批判变成了人物的成长。</p>
+
+        <h3>四、身体有份于至福 —— 反禁欲</h3>
+
+        <p>这是卷三最大胆的地方：瓦拉坚持<strong>复活是肉体的复活</strong>，因此至福不是脱离身体，而是<strong>包含身体</strong>。他反对把身体当作灵魂的监狱——而这个比喻是新柏拉图主义的老话，皮科那一系也在用。</p>
+
+        <p><strong>怎么用</strong>：这是你对付劳伦斯神父最锋利的武器，而且它<strong>不必现代</strong>——它完全是十五世纪的神学。让神父说「身体是牢房」，让朱丽叶答「那我要这间牢房」。两个人都在引用传统，只是引了不同的传统。</p>
+
+        <p>这一条也让「殉情」这个结局摆脱甜腻：如果身体有份于至福，那么<strong>两个身体的死</strong>就不是纯粹的毁灭，而是一种神学主张。</p>
+
+        <h3>五、誓愿超出自然 —— 反许愿</h3>
+
+        <p>瓦拉另有一篇《论修道者的职业》（<em>De professione religiosorum</em>），主张修道誓愿<strong>并不比普通人的义务更高</strong>，把一生预先许给一种状态，是拿未来的自由去抵押。</p>
+
+        <p><strong>怎么用</strong>：这一条有现成的完美对应物，而且它几乎是「原作自己送上门的」：</p>
+
+        <blockquote>
+          <p>朱丽叶在阳台戏里说：「<strong>别发誓</strong>……这太仓促、太轻率、太突然……像闪电。」<br>（<em>Do not swear at all</em>... <em>it is too rash, too unadvised, too sudden, too like the lightning</em>）</p>
+        </blockquote>
+
+        <p>她在原作里<strong>就已经在拒绝誓愿</strong>。而要求立誓的是神父，是婚姻制度。</p>
+
+        <p>于是你的戏可以把这场戏反过来读：<strong>朱丽叶的「别发誓」不是少女羞怯，是一句神学异议</strong>。她是全剧里唯一一个凭本能就不肯抵押未来的人。而劳伦斯——那个促成婚约的人——才是把两个人的未来一次性押上去的赌徒。</p>
+
+        <h2>结构建议：三声部对位，且第三种声音缺席</h2>
+
+        <p>不要写成「快乐 vs 禁欲」的二元对立，那样会浅。做成：</p>
+
+        <ul>
+          <li><strong>第一场</strong>：奶妈讲快乐（卷二），被父亲用荣誉打断（卷一）。</li>
+          <li><strong>第二场</strong>：神父讲德性（卷一），被茂丘西奥用玩笑解构（卷二）。</li>
+          <li><strong>第三场</strong>：朱丽叶说「别发誓」（卷三的声音），但<strong>没有人听懂她在说什么</strong>。</li>
+        </ul>
+
+        <p>第三种声音在这个城里没有对应的语言——她没有听众。这就是悲剧的真正成因：不是「命运」，是<strong>三个声音都说了话，但没有一个共同的语法</strong>。</p>
+
+        <p>这比「命运」和「家族仇恨」都更现代，而且<strong>纯粹是十五世纪的思想</strong>。</p>
+
+        <h2>几句试写，看效果</h2>
+
+        <blockquote>
+          <p><strong>朱丽叶（抗婚）</strong><br>
+          父亲：位置已经替你定了。<br>
+          朱丽叶：谁定的？<br>
+          父亲：我。<br>
+          朱丽叶：那你定的是你的位置，不是我的。</p>
+        </blockquote>
+
+        <blockquote>
+          <p><strong>劳伦斯（劝她喝药）</strong><br>
+          神父：身体是牢房，睡过去，就自由了。<br>
+          朱丽叶：那我要这间牢房，我要它醒着。</p>
+        </blockquote>
+
+        <blockquote>
+          <p><strong>茂丘西奥（死前）</strong><br>
+          你们为荣誉拔剑，可你们数的是钱。别用那个词了。……（倒下）</p>
+        </blockquote>
+
+        <h2>与皮科对照着用</h2>
+
+        <ul>
+          <li><strong>皮科</strong>给人<strong>高度</strong>：你可以上升为神。适合写自由意志、尊严、抗命。</li>
+          <li><strong>瓦拉</strong>给人<strong>温度</strong>：你的身体、你的快乐，本来就是好的。适合写爱、写拒绝、写「我不需要理由」。</li>
+        </ul>
+
+        <p>皮科容易被写成傲慢，瓦拉容易被写成纵欲。但两个人一起用，就会互相校正：<strong>皮科的上升必须有瓦拉的身体垫底；瓦拉的快乐必须有皮科的自我塑造撑住</strong>，否则前者变成中二台词，后者变成「及时行乐」。</p>
+
+        <h2>三个要避开的坑</h2>
+
+        <ol>
+          <li><strong>瓦拉不是现代享乐主义者。</strong>他的快乐是<strong>目的论的、神学的</strong>——快乐之所以正当，是因为它符合人被造的目的。写成「人生苦短，及时行乐」，就把他降格成广告词了。</li>
+          <li><strong>别让卷二赢。</strong>瓦拉的聪明在于：他为快乐说了最狠的话，然后<strong>用卷三把它接住</strong>。你的戏如果让伊壁鸠鲁派一路赢到底，就变成讽刺喜剧了，恋人也不会死。</li>
+          <li><strong>揭穿不等于说服。</strong>茂丘西奥拆穿了荣誉，但他还是去决斗、还是死了。<strong>人明知是假，仍然照做</strong>——这才是悲剧；如果他因为看穿而走开，那只是聪明。</li>
+        </ol>
+
+        <hr>
+
+        <p>要不要我把<strong>阳台戏</strong>重写一遍？那场戏里三个论点全都在场：誓愿、快乐无需辩护、以及「别发誓」的第三种声音。我可以给你一版约两页的台词，标出每句对应哪一卷。</p>
       </div>
     </article>
 
-    <article class="turn assistant">
-      <div class="avatar">AI</div>
-      <div>
-        <div class="who">助手</div>
-        <div class="bubble">
-          <p>已生成单文件页面 <code>index.html</code>：无外部依赖，双击即可打开；开启 GitHub Pages 后，链接会直接显示这份聊天记录，而不是源码。</p>
+    <!-- ============ 4 ============ -->
+    <article class="turn" id="t4">
+      <div class="q">
+        <span class="num">04</span>
+        <span class="label">提问</span>
+        <p>我觉得杀死表哥之后的结局太有局限性了，我打算表哥那里就改了，虽然有冲突，但是没有死人，没有流放，朱丽叶也不用吞药了，设计一个生死场合，朱丽叶遇到生命危险，没有任何办法只能死亡，然罗密欧当众救了她，就说他们两家的仇恨是上一代的，不应该无脑传到下一代，年轻人有年轻人的时代，两败俱伤不是想看到的，他为以前的事情感到抱歉，并且宣言双方都有过错，朱丽叶也在父亲面前支持双方都有错，当众帮助罗密欧，后来两人都激烈的坚持，不在一起就死亡，这个转折怎么样</p>
+      </div>
+
+      <div class="a">
+        <h2>先说结论</h2>
+
+        <p><strong>方向对，但结构上有洞。</strong>不是「不够激烈」，是「不够必然」——具体说：你砍掉了原剧的<strong>发动机</strong>，却没有装新的，于是想靠「设计一个生死场合」把戏撑到最后，这在结构上是从一个悲剧退成了一个「事故驱动的救援片」。而「当众宣言双方都有错」这一句，会让罗密欧立刻从恋人变成调解员。</p>
+
+        <p>但你这个方案里有三处是<strong>明确优于原作</strong>的，不要改掉。</p>
+
+        <hr>
+
+        <h2>你改对的三件事</h2>
+
+        <ol>
+          <li><strong>不要假死药。</strong>假死药是全剧最老的机器，靠一封信送不到来成立，现代观众早就不信了。砍掉它，等于砍掉了第五幕那堆巧合。</li>
+          <li><strong>决斗不死人。</strong>这一点比你原想的更重要：<strong>「不杀」是一个道德行为</strong>，而原作的「杀」只是一个情绪行为。罗密欧当众拒绝决斗，这在荣誉文化里是<strong>社会性自杀</strong>——戏比死更大。</li>
+          <li><strong>提比尔特活着。</strong>这是一份大礼：一个<strong>活着的、必须被面对</strong>的仇人，比一具尸体有用得多。原作的提比尔特一死就变成了道具。</li>
+        </ol>
+
+        <h2>四个真正的问题</h2>
+
+        <h3>问题一：你砍掉了压力，却没有换上新压力</h3>
+
+        <p>原剧的发动机是一台很密的机器：</p>
+
+        <blockquote>
+          <p>秘密结婚 → 决斗死人 → 流放 → 父亲逼婚 → 假死药 → 信息断掉 → 双死</p>
+        </blockquote>
+
+        <p>你砍掉了中间三环，于是<strong>只剩「父亲逼婚」这一环</strong>。而这一环撑不住五幕——它撑得住一场戏。</p>
+
+        <p>于是你不得不「设计一个生死场合」。但请注意：<strong>这是用意外来制造危机，而不是用选择来制造危机。</strong>观众会感觉到：后半段的戏是编剧在推，不是人物在走。</p>
+
+        <p><strong>检验标准</strong>：这场生死危机，是<strong>两个恋人自己招来的</strong>，还是<strong>从天而降的</strong>？如果是后者，你写的是救援片，不是悲剧。</p>
+
+        <h3>问题二：让朱丽叶被救，浪费了她</h3>
+
+        <p>原作里朱丽叶是<strong>全剧最主动的人</strong>：她提议结婚、她喝药、她骗过全家、她最后自己动手。你现在安排「罗密欧当众救了她」，她立刻变成一个<strong>被救的对象</strong>——这是人物上的倒退，不是进步。</p>
+
+        <p><strong>修法</strong>：让她在<strong>同一场戏里也救他</strong>。互相救，各救一次——这才对等，也才能自然导出「两家各出一个孩子救了对方的孩子」。</p>
+
+        <p><strong>这个动作本身就是论点，不需要任何台词去说明它。</strong></p>
+
+        <h3>问题三：「双方都有错」这句话，在荣誉文化里是自杀</h3>
+
+        <p>这是最需要改的地方。它有两个层面的问题。</p>
+
+        <p><strong>戏剧层面</strong>：说「你们两边都错」的人，站的是<strong>裁判</strong>的位置，不是<strong>参与者</strong>的位置。而裁判是不动人的。观众会同意他，但不会为他心疼。</p>
+
+        <p><strong>情境层面</strong>：在一个荣誉社会里，<strong>一个外人对两家下判决，等于同时羞辱两家</strong>——这在现实中不会换来和解，只会让两家<strong>联手对付他</strong>。你说「双方都有错」，凯普莱特听到的是「你女儿最错」，蒙太古听到的是「你儿子最错」，两家会同时觉得被冒犯。</p>
+
+        <p><strong>而这其实是个绝好的机会，别浪费</strong>：让罗密欧这番话<strong>没有促成和解，反而促成了两家的短暂联手</strong>。然后朱丽叶当众站到他身边——于是<strong>她的家族分裂了</strong>，父亲、母亲、奶妈、提比尔特各站一边。</p>
+
+        <p><strong>这才是真正的冲突</strong>，比「大家听完都感动了」强一百倍。</p>
+
+        <h3>问题四：体裁错位——喜剧骨架，悲剧台词</h3>
+
+        <p>把死亡和流放都拿掉以后，这个戏在结构上已经变成<strong>问题剧</strong>——也就是《无事生非》或《一报还一报》那种东西：靠谈判、婚约、当众对峙来收尾。</p>
+
+        <p>但你保留了「<strong>不在一起就死</strong>」这种悲剧语汇。<strong>骨架是喜剧，台词是悲剧，这才是你这个方案最根本的不协调。</strong></p>
+
+        <p>两条路，必须选一条：</p>
+
+        <ul>
+          <li><strong>选悲剧</strong>：那就必须有一个<strong>不可逆的损失</strong>。不一定是死，但必须是回不去的东西。</li>
+          <li><strong>选问题剧</strong>：那就别让他们以死相逼，改成<strong>谈判、交易、当众撕契约</strong>。结局是「一个不圆满但成立的和平」。</li>
+        </ul>
+
+        <h2>「不在一起就死」为什么危险</h2>
+
+        <p>这句话在私密场合是<strong>誓言</strong>，在公开场合是<strong>要挟</strong>。</p>
+
+        <p>原作的死之所以有力量，是因为它<strong>没有观众、没有筹码、没有谈判</strong>——朱丽叶在药醒前一个人在墓里，罗密欧一个人喝毒，谁都不在场。那是<strong>选择</strong>。</p>
+
+        <p>你现在的版本里，两个人在两家家长面前说「不答应我们就死」。这在结构上是<strong>拿死当作谈判条件</strong>，读起来更像青春期勒索，而不是悲剧的自由意志。</p>
+
+        <p><strong>如果一定要保留这个动作，就必须让它不再是威胁</strong>——比如让其中一个人<strong>已经做了不可逆的事</strong>，另一个人才当众说出来。<strong>威胁是弱的，既成事实才是强的。</strong></p>
+
+        <h2>你要的「生死场合」：四个不靠巧合的选项</h2>
+
+        <p>关键不是「多惊险」，是<strong>危险必须来自制度，而不是来自意外</strong>。</p>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>方案</th><th>危险来源</th><th>为什么好</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>强制修道院</strong></td><td>教会法 + 父权</td><td>「被关进修道院」在中世纪意大利是真实的<strong>民事死亡</strong>——她活着，但永久消失。直接接上瓦拉的<strong>反誓愿</strong>论，也接上原作那句「别发誓」。</td></tr>
+              <tr><td><strong>公开审判</strong></td><td>城邦法律</td><td>把家族私斗转成<strong>公诉</strong>。亲王（实为威尼斯派来的执政官）必须判一个凯普莱特死刑以立威。于是真正的对手是<strong>法律</strong>，不是父亲。</td></tr>
+              <tr><td><strong>瘟疫封宅</strong></td><td>quarantine</td><td>她被封进疫宅，进城即死。罗密欧当众进去，等于<strong>公开自认违法</strong>。危险是<strong>法律</strong>，不是反派。</td></tr>
+              <tr><td><strong>顶罪</strong></td><td>荣誉法</td><td>她替人顶下伤人罪，因为家族要保名声。<strong>她的命成为家族的财产</strong>——这正是你要批判的东西。</td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <p>我个人推荐<strong>公开审判</strong>或<strong>强制修道院</strong>，因为它们把「上一代的仇恨」变成了<strong>制度</strong>，而不是<strong>情绪</strong>。你要写的「年轻人有年轻人的时代」，对手不该是两个老头子——对手该是<strong>一整套无法被一段演讲说动的机器</strong>。</p>
+
+        <p>另外：维罗纳自 1405 年起属威尼斯。所以「亲王」实际上是威尼斯的<strong>执政官（rettore）</strong>，他最怕的是治下城邦内斗影响威尼斯的税基与粮道。这样一来<strong>真正终结世仇的力量不是「爱」，是「威尼斯的行政意志」</strong>——这个改动会让你的政治层面立刻厚起来，而且完全符合史实。</p>
+
+        <h2>一个更结实的五拍结构</h2>
+
+        <ol>
+          <li><strong>决斗不死人</strong>：罗密欧当众拒绝，提比尔特活着，两家都视之为耻辱。罗密欧失势，但自由。</li>
+          <li><strong>惩罚落到朱丽叶头上</strong>：家族为了挽回名誉，把她许给巴里斯（更快、更公开），或者送进修道院。<strong>她成了修复荣誉的工具。</strong></li>
+          <li><strong>公开危机</strong>：审判或封宅。罗密欧当众介入，<strong>违法</strong>，救人。朱丽叶同时救他（比如当众作证、撕毁婚约文书）。</li>
+          <li><strong>他的「双方都有错」演说失败</strong>：两家短暂联手针对他。朱丽叶公开站到他那边，<strong>她的家族当场分裂</strong>。这一刻才是全剧的转折。</li>
+          <li><strong>不和解，只停战</strong>：和平是<strong>谈出来的</strong>，代价是<strong>不可逆的损失</strong>——罗密欧放弃继承权、朱丽叶被家族除名、神父被免职、两家的名字有一个从此不再出现在城邦档案里。</li>
+        </ol>
+
+        <p><strong>第五拍必须是「买来的和平」，不是「被感动的和平」。</strong>原作的黄金雕像之所以有力，是因为那是用两条命买来的。你不杀人，就得让他们<strong>交出别的东西</strong>。</p>
+
+        <h2>关于那句宣言，具体怎么改</h2>
+
+        <p>把「<strong>你们双方都有错</strong>」（裁判的语气）换成「<strong>我们这一边错了</strong>」（当事人的语气），而且<strong>让两个人各说一次，各说自己的家</strong>。</p>
+
+        <blockquote>
+          <p><strong>罗密欧（对蒙太古）</strong><br>
+          父亲，我们家的理，我查过了。查不到。<br>
+          我替我们家，向凯普莱特家赔罪。</p>
+        </blockquote>
+
+        <blockquote>
+          <p><strong>朱丽叶（对凯普莱特）</strong><br>
+          父亲，我也查过了。我们家的账，也不干净。<br>
+          我替我们家，赔罪。</p>
+        </blockquote>
+
+        <p><strong>两句加起来，才等于「双方都有错」</strong>——但它是<strong>两个人各自下跪</strong>换来的，不是一个人站在中间宣判的。前者是行动，后者是评论。</p>
+
+        <p>而且这样一来，<strong>两家的长辈会同时暴怒</strong>：因为孩子替他们认了罪，等于<strong>剥夺了他们仇恨的合法性</strong>。这才是真正的戏。</p>
+
+        <h2>最后，一个你必须先回答的问题</h2>
+
+        <p><strong>这个戏现在是谁的戏？</strong></p>
+
+        <ul>
+          <li>如果还是<strong>两个恋人的戏</strong>：那么结尾必须让他们<strong>付出代价</strong>——不能既保住了爱情又保住了家庭。</li>
+          <li>如果变成<strong>城邦的戏</strong>：那么亲王和威尼斯才是主角，恋人只是<strong>案子</strong>。</li>
+          <li>如果是<strong>两代人的戏</strong>：那么长辈必须有<strong>自己的立场和痛苦</strong>，不能只是「无脑」的旧时代。</li>
+        </ul>
+
+        <p>你原话里说「上一代的仇恨不应该无脑传到下一代」。<strong>「无脑」这两个字是危险的</strong>——一旦长辈是无脑的，你的批判就变成了打稻草人。让他们<strong>有理由</strong>恨，而且那理由在当年是成立的（一笔旧血债、一份被毁的婚约、一个死在对方手里的兄弟），这样年轻人的「我们不该继承」才有分量：<strong>他们不是在对愚蠢说不，而是在对一部有道理的历史说不。</strong></p>
+
+        <hr>
+
+        <p>要不要我按上面这个五拍，先把<strong>第三拍（公开审判或修道院）</strong>写成一场？那是全剧的力学中心，也是你说的「生死场合」最该落地的地方。我需要你先定一件事：<strong>朱丽叶的危险来自法律，还是来自教会？</strong></p>
       </div>
     </article>
+
+    <!-- ============ 5 ============ -->
+    <article class="turn" id="t5">
+      <div class="q">
+        <span class="num">05</span>
+        <span class="label">提问</span>
+        <p>她确实是受害者，而且双方确实有错，我会稍加修改，但是保持稳定思路，对于这个剧情，你有什么史料可以借鉴的</p>
+      </div>
+
+      <div class="a">
+        <h2>先说一句判断</h2>
+
+        <p>你现在的戏不需要「更多史料」。它需要<strong>三种史料</strong>：一种证明<strong>仇恨曾经真的存在</strong>，一种证明<strong>和平曾经真的被买卖过</strong>，一种证明<strong>法律真的可以杀人而不见血</strong>。下面按这三类给。</p>
+
+        <p>每条都标了可靠度——<strong>【确证】</strong>可以直接查；<strong>【推测】</strong>是学界的假说，可以借鉴但不要当事实说；<strong>【误传】</strong>是常被当成史实的东西，最好避开。</p>
+
+        <hr>
+
+        <h2>一、故事本身的文献链（先弄清你改的是谁的故事）</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>年代</th><th>文本</th><th>要点</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>约 1300–1310</td><td>但丁《神曲·炼狱篇》VI.106–108</td><td>但丁点名 <strong>Montecchi 与 Cappelletti</strong>，作为意大利内斗的例子。<strong>这是这两个名字第一次出现在文学里。</strong>【确证】</td></tr>
+              <tr><td>约 1524</td><td>路易吉·达·波尔托《新近发现的两位高贵恋人的故事》</td><td><strong>整个情节的发明者</strong>：维罗纳、罗密欧·蒙特基奥、朱丽叶塔·卡佩莱蒂、劳伦斯神父、提巴尔多、帕里斯、假死药，全是他写的。他说故事得自一位维罗纳弓手。【确证】</td></tr>
+              <tr><td>1554</td><td>班戴洛《短篇小说集》II.9</td><td>重述，加入更多心理描写。</td></tr>
+              <tr><td>1559</td><td>博艾斯图奥（Boaistuau）法译本</td><td>传入法国。</td></tr>
+              <tr><td>1562</td><td>阿瑟·布鲁克《罗密欧与朱丽叶的悲剧史》</td><td><strong>莎士比亚的直接底本</strong>，长诗。</td></tr>
+              <tr><td>1567</td><td>佩因特《欢乐宫》</td><td>散文版，另一条输入线。</td></tr>
+              <tr><td>1595–96</td><td>莎士比亚</td><td>主要是把布鲁克的长诗压缩、加速、加光。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>两个对你极其有用的细节：</strong></p>
+
+        <ol>
+          <li><strong>但丁点名的 Montecchi 确实是维罗纳家族，但 Cappelletti 更可能属于克雷莫纳。</strong>但丁把它们并置，是在讲<strong>整个意大利的派系病</strong>，不是在讲维罗纳的一桩家务。也就是说：<strong>「维罗纳两家世仇」从来没有史料依据，纯粹是达·波尔托的文学发明。</strong>【确证】</li>
+        </ol>
+
+        <p>这对你是好事：<strong>仇恨的内容是空的</strong>，你可以自由填。坏事是：你<strong>也没有一个现成的「真实仇恨」可借</strong>，得自己造一个可信的。</p>
+
+        <ol start="2">
+          <li><strong>达·波尔托本人的爱情可能才是真材料。</strong>他爱的是维琴察的 <strong>卢奇娜·萨沃尔尼昂（Lucina Savorgnan）</strong>，她后来被家族嫁给了别人。而萨沃尔尼昂家族在弗留利卷入了一场<strong>真实的血仇</strong>。【推测】有学者主张，故事的血腥底色来自这场真实的家族战争，而非维罗纳。这个假说证据链不算铁，但方向可用。</li>
+        </ol>
+
+        <h2>二、真实的意大利世仇：四个可直接改造的案例</h2>
+
+        <h3>1. 乌迪内，1511 年「油腻星期四」惨案【确证】</h3>
+
+        <p>1511 年 2 月 27 日，弗留利的 <strong>萨沃尔尼昂家族</strong> 与 <strong>德拉·托雷家族</strong> 的对立，在乌迪内演成一场大屠杀：安东尼奥·萨沃尔尼昂策动民众，在狂欢节期间袭击敌对家族及其支持者，死伤甚众，城市随后被卷入更长的战乱。</p>
+
+        <p><strong>为什么这条对你最有用</strong>：它证明意大利的家族仇恨<strong>不是「两家约架」，而是「一场节日暴乱」</strong>——狂欢节、广场、人群、错误的时间点。这比「街上偶遇吵架」有戏得多。你的开场完全可以是一次<strong>节庆中的失控</strong>，而仇恨在其中被重新点燃。</p>
+
+        <h3>2. 佛罗伦萨的「反豪族法」（Ordinamenti di Giustizia, 1293）【确证】</h3>
+
+        <p>这条法律的逻辑是：<strong>贵族家族是法人，任何成员施暴，全族连坐</strong>，剥夺参政权。</p>
+
+        <p><strong>用法</strong>：这是你要的「制度」而非「情绪」的完美原型。你戏里的仇恨可以被写成<strong>一条法律造成的</strong>——因为法律把家族当整体，所以一个人犯的罪由所有人偿还，于是复仇变成义务。<strong>仇恨不是性格，是制度设计。</strong>这一条可以让你的戏从家庭伦理片升级成政治剧。</p>
+
+        <h3>3. 维罗纳在威尼斯治下（1405–1797）【确证】</h3>
+
+        <p>1405 年维罗纳归附威尼斯，此后由威尼斯派出的 <strong>执政官（rettore）</strong> 治理。城邦内斗直接损害威尼斯的税基与粮道，所以威尼斯对世仇的态度是<strong>行政性镇压</strong>，不是道德劝告。</p>
+
+        <p><strong>用法</strong>：你的「亲王」应该是<strong>威尼斯派来的官员</strong>，不是本地君主。他的动机不是正义，是<strong>秩序与税收</strong>。他到维罗纳来是来<strong>结案</strong>的，不是来<strong>讲理</strong>的。于是「公审」这一场就有了真实的权力逻辑：他要的不是真相，是<strong>一个能写进报告的结果</strong>。</p>
+
+        <p>这比「亲王出来说你们再闹就处死」强太多。</p>
+
+        <h3>4. 以婚姻缔结和平：真实存在的「和平技术」【确证，术语需谨慎】</h3>
+
+        <p>在意大利城邦的世仇调解中，<strong>把敌对家族的子女婚配</strong>是标准手段之一，与赔款、公证和约、当众和解吻并列。也就是说：<strong>「娶仇家的女儿」在当时不是浪漫冲动，是一套现成的和平方案。</strong></p>
+
+        <p><strong>这是你这个改写最有力的一条史料。</strong></p>
+
+        <p>因为它把悲剧的性质整个换掉了：</p>
+
+        <blockquote>
+          <p>原作：他们相爱，而世界不允许。<br>
+          你的版本：<strong>世界本来就允许，甚至鼓励，只是没有人想到要提；等有人提的时候，已经太晚。</strong></p>
+        </blockquote>
+
+        <p>悲剧从「禁止」变成「迟钝」。这更冷，也更现代。</p>
+
+        <h2>三、制度怎么杀人（不见血的那种）</h2>
+
+        <p>你要的「生死场合」，最好来自下面这些<strong>真实机制</strong>，而不是意外。</p>
+
+        <h3>A. 强制修道院（monacazione forzata）【确证】</h3>
+
+        <p>嫁妆不够的女儿被送进修道院，是意大利（尤其 16–17 世纪）普遍且被记录的现象。修道院是<strong>民事死亡</strong>：人还活着，但被从继承、婚姻、公共生活中永久移除。</p>
+
+        <p><strong>配套史料</strong>：佛罗伦萨 1425 年设立 <strong>Monte delle doti</strong>（公营嫁妆基金），说明嫁妆已经是<strong>金融产品</strong>。婚姻是市场，修道院是这个市场的<strong>弃置区</strong>。</p>
+
+        <p><strong>用法</strong>：朱丽叶的危险不是「父亲生气」，是<strong>「家里的嫁妆预算只够一个女儿」</strong>。她能活，但要从世界上消失。这个威胁比死更符合她的处境，也更能让现代观众发凉。</p>
+
+        <h3>B. 秘密婚姻的法律地位【确证，且极关键】</h3>
+
+        <p>1563 年特伦托会议《Tametsi》法令才开始要求<strong>公开预告与登记</strong>，在此之前，<strong>私下交换誓言的婚姻是有效的</strong>，只是<strong>难以举证</strong>。</p>
+
+        <p><strong>用法</strong>：这正是全剧的法律核心。他们的婚姻<strong>在法律上成立，在举证上为零</strong>。神父是唯一的证人，而神父的证词可以被质疑、被收买、被否认。<strong>戏的张力不是「能不能结」，是「能不能证明」。</strong></p>
+
+        <p>如果你把时间设在 1595 年，《Tametsi》在天主教地区已经生效，但在英格兰（莎士比亚的观众）并未被接受，所以<strong>英式语境里 clandestine marriage 仍然有效</strong>。这个错位本身可以成为一个极妙的设定：<strong>维罗纳的法律与英格兰的观众认知不一致，谁对谁错，取决于你站在哪个法庭。</strong></p>
+
+        <h3>C. 发愿的年龄门槛【确证，细节需校】</h3>
+
+        <p>教会法里，<strong>订婚</strong>可在 7 岁，<strong>结婚</strong>女 12 岁、男 14 岁；而<strong>正式入修道院发终身愿</strong>的年龄门槛更高（特伦托会议定为 16 岁）。</p>
+
+        <p><strong>用法</strong>：朱丽叶 13 岁，正好卡在这条缝里——<strong>她够年龄结婚，却不够年龄把自己永久献出去。</strong>于是父亲可以说「你已经成年了，可以嫁」，而修道院可以说「你还太小，不能发愿」。两边都在用年龄对付她，而<strong>没有一条法律在替她说话</strong>。</p>
+
+        <h3>D. 瘟疫与封宅【确证】</h3>
+
+        <p>1576 年疫病横扫北意大利，维罗纳损失惨重。防疫机制真实存在：<strong>卫生官署、通行证、四十天隔离、封门钉板</strong>。</p>
+
+        <p><strong>用法</strong>：封宅是<strong>法律杀人</strong>，不是疾病杀人。进城即违法，救人即犯罪。罗密欧当众进去，是<strong>公开自认有罪</strong>，这比「决斗」重得多。而且这个敌人（法律）<strong>无法用一段演讲说服</strong>。</p>
+
+        <h3>E. 匿名告发与公审【确证】</h3>
+
+        <p>威尼斯在 16 世纪设有<strong>「狮子嘴」（bocca di leone）信箱</strong>，接受匿名检举。宗教裁判所与城邦法庭都依赖告发。</p>
+
+        <p><strong>用法</strong>：让你的危机由<strong>一封匿名信</strong>触发。于是「谁写的」成为一个悬念，而且它可以是<strong>任何一个我们认识的人</strong>——包括奶妈、帕里斯，甚至是<strong>神父自己</strong>（为了逼出真相）。</p>
+
+        <h2>四、和平是怎么买来的：四条可用的「和解技术」</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>技术</th><th>史料</th><th>戏里怎么用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>paci</strong>（公证和约）</td><td>意大利各城邦普遍存在，家族间订立正式和约，需公证、见证、公开仪式</td><td>和解必须<strong>签字画押</strong>，不是拥抱。让公证人上场。</td></tr>
+              <tr><td><strong>compositio</strong>（血价赔偿）</td><td>日耳曼法与城市法规都有，杀人可以赔钱抵罪</td><td>一条命的价钱可以被<strong>算出来</strong>。这一幕极其冷酷，极其有效。</td></tr>
+              <tr><td><strong>和解之吻</strong>（osculetum pacis）</td><td>公开仪式，仇人在官长面前互吻</td><td>让两家在广场上被迫接吻——<strong>仇恨被仪式化地取消，但心里的恨没有</strong>。</td></tr>
+              <tr><td><strong>1454 年洛迪和约</strong></td><td>意大利五强缔结均势</td><td>你的「和平」可以是<strong>均势</strong>，不是<strong>友谊</strong>：谁也不服谁，但谁也不敢先动。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <p><strong>关键提醒</strong>：这四条都是<strong>交易</strong>，不是<strong>感化</strong>。你的结局必须落在这里，才立得住。</p>
+        </div>
+
+        <h2>五、思想文献补遗（补上前两轮没说的）</h2>
+
+        <ul>
+          <li><strong>伊拉斯谟《和平的抱怨》（Querela Pacis, 1517）</strong>：让「和平」本人出来控诉人类。可作<strong>幕间插段或开场</strong>，比让罗密欧演讲高明得多。</li>
+          <li><strong>莫尔《乌托邦》（1516）</strong>：书里有段落直接嘲讽<strong>世袭贵族</strong>——凭什么祖宗的德行使子孙受尊敬？这正是你「上一代的账不该算在下一代头上」的<strong>当时版本</strong>，而且它攻击的是<strong>双向的</strong>（既攻击仇恨世袭，也攻击荣誉世袭）。</li>
+          <li><strong>马基雅维利《佛罗伦萨史》</strong>：开篇就把意大利的衰败归因于<strong>派系与私斗</strong>。你可以让一个角色直接引用这个判断。</li>
+          <li><strong>瓜尔迪尼《意大利史》</strong>：同调的另一种声音。</li>
+          <li><strong>特伦托会议第 25 期关于决斗的禁令（1563）</strong>：<strong>决斗者不得领受基督教葬礼</strong>。这一条把神父和决斗放在<strong>直接冲突</strong>里——如果你的罗密欧拒战，神父支持他就有法可依；如果提巴尔特挑战，教会可以拒绝他。</li>
+        </ul>
+
+        <h2>六、四个常见的「伪史料」，别用</h2>
+
+        <ol>
+          <li><strong>「朱丽叶的阳台」</strong>：维罗纳那栋「朱丽叶之家」是 1905 年才被市政府买下的旧客栈，<strong>阳台是 1936 年加上去的</strong>，铜像是 1972 年。原作里只有<strong>窗</strong>。【确证】你要历史感，就用窗。</li>
+          <li><strong>「卡佩莱蒂家在维罗纳」</strong>：如前所述，多半是克雷莫纳的家族，被但丁并置成例子。【确证】</li>
+          <li><strong>「朱丽叶 13 岁是史实」</strong>：那是达·波尔托与布鲁克的设定，不是史料。你可以改，但改了要承担后果：<strong>13 岁是她全部处境的核心</strong>（够嫁、不够发愿、没有法律人格）。</li>
+          <li><strong>「两家的仇恨源于一段古代血债」</strong>：没有这样的记载。<strong>你自己造，但要造得像真的</strong>——具体的年份、具体的死者、具体的赔偿金额、具体的没兑现的条款。</li>
+        </ol>
+
+        <h2>七、把史料安到你的五拍上</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>你的节拍</th><th>该用哪条史料</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>决斗不死人</td><td>特伦托禁决斗令 + 拒战即「vil」（卑怯）的社会定义</td></tr>
+              <tr><td>朱丽叶的生死危机</td><td>强制修道院（嫁妆经济）或 瘟疫封宅（卫生法令）</td></tr>
+              <tr><td>公审</td><td>威尼斯执政官 + 匿名告发（狮子嘴）+ 连坐法</td></tr>
+              <tr><td>罗密欧当众救人</td><td>破隔离／劫刑场 = 现行犯，法律上无可辩护</td></tr>
+              <tr><td>双方认错</td><td>不要演讲；要 <strong>paci 公证</strong> + <strong>compositio 赔款</strong> + <strong>和解吻</strong></td></tr>
+              <tr><td>不在一起就死</td><td>换成 <strong>「以婚姻缔结和平」被提出得太晚</strong>——让这一条成为全剧最痛的一句台词</td></tr>
+              <tr><td>结局</td><td>均势式的停战：谁也不服谁，但代价已经付了</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>一条创作提醒</h2>
+
+        <p>史料最大的用处<strong>不是让人物说对台词，而是让「没有别的办法」这句话成立</strong>。</p>
+
+        <p>你现在的戏最需要的，是让观众在某一刻意识到：<strong>这整件事本来是可以通过一份公证和约、一笔赔款、一桩婚事解决的——而所有人都在场，所有人都懂规矩，就是没有人开口。</strong></p>
+
+        <p>那一刻比任何一场死亡都重。</p>
+
+        <hr>
+
+        <p>要不要我下一步做两件事之一：</p>
+
+        <ol>
+          <li>把<strong>「以婚姻缔结和平」的提案</strong>写成一场戏（谁提、什么时候提、为什么被否决）；</li>
+          <li>或者把<strong>公审</strong>那一场按威尼斯执政官的权力逻辑写出来。</li>
+        </ol>
+
+        <p>我建议先写第 1 件，因为它是你这个版本真正的<strong>戏眼</strong>——一旦它成立，后面的结构会自动收紧。</p>
+      </div>
+    </article>
+
+    <!-- ============ 6 ============ -->
+    <article class="turn" id="t6">
+      <div class="q">
+        <span class="num">06</span>
+        <span class="label">提问</span>
+        <p>我的这个故事反映了当时旧社会的压迫和压抑，还有什么样的时代背景？</p>
+      </div>
+
+      <div class="a">
+        <h2>先分清两个年代</h2>
+
+        <p>「时代背景」要先决定你写的是哪个时代，因为这里有两个时间层同时存在：</p>
+
+        <ul>
+          <li><strong>故事里的维罗纳</strong>：约 1300–1530，一个意大利城邦，处在家族、教会、城市法规三重权力之下。</li>
+          <li><strong>写戏时的伦敦</strong>：1595 年左右，一个刚刚经历宗教改革、正在迫害天主教徒、瘟疫关掉剧场的城市。</li>
+        </ul>
+
+        <p><strong>两层都要用。</strong>意大利提供<strong>制度</strong>，英格兰提供<strong>情绪</strong>。莎士比亚自己就是这么做的——他把故事放在天主教意大利，让英格兰观众看一出「别处」的戏，而戏里每一样东西，他们在家门口都认得。</p>
+
+        <h2>一、法律层：父亲的手伸得比你想的长</h2>
+
+        <p><strong>核心矛盾不是「父亲凶」，是两套法律打架：</strong></p>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>法源</th><th>主张</th><th>后果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>教会法</td><td>婚姻成立<strong>只需要当事人同意</strong>（12 世纪以来确立）</td><td>朱丽叶点头，婚姻就在神面前成立了</td></tr>
+              <tr><td>家族／市民法</td><td>婚姻是<strong>财产与联盟的契约</strong>，须家长同意</td><td>她的点头在法律上不算数</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>这就是全剧的法律刀口</strong>：她的婚姻<strong>在圣事上成立，在社会上无效</strong>。她既结了婚，又不能声称自己结了婚。【确证】</p>
+
+        <p>配套的压迫装置：</p>
+
+        <ul>
+          <li><strong>家父权（patria potestas）</strong>：罗马法传统里父亲对子女的广泛权力，早期甚至包括生杀，后世虽受限，但<strong>同意权</strong>一直保留。</li>
+          <li><strong>连坐</strong>：家族作为法人，一人犯法全族承担（佛罗伦萨 1293 年《正义法规》是最著名的例子）。</li>
+          <li><strong>放逐令（bando）</strong>：公开宣读的判决，附带财产没收。你戏里的「流放」若要用，就是这套程序。</li>
+          <li><strong>公开处刑</strong>：贵族斩首，平民绞刑。<strong>刑罚是给人看的</strong>——羞耻是刑罚的一部分。</li>
+        </ul>
+
+        <p><strong>用法</strong>：压迫要写成<strong>两套合法性的冲突</strong>，不是「坏人欺负好人」。父亲有法可依，神父也有法可依，朱丽叶<strong>没有</strong>。她被夹在两套都「正确」的法律中间——这才是压抑。</p>
+
+        <h2>二、经济层：嫁妆是这台机器的燃料</h2>
+
+        <p>这是最容易被忽略、也最能解释「为什么全家要逼她」的一层。</p>
+
+        <ul>
+          <li><strong>嫁妆暴涨</strong>：16 世纪意大利的嫁妆数额急剧膨胀，成为贵族家庭的沉重负担。佛罗伦萨 1425 年设立 <strong>Monte delle doti</strong>（公营嫁妆基金），说明它已经金融化。</li>
+          <li><strong>多余的女儿进修道院</strong>：嫁不起的女儿被送进女修院，是普遍且被记录的现象。<strong>修道院是嫁妆经济的弃置区。</strong></li>
+          <li><strong>长子继承／限嗣继承（fideicommissum）</strong>：家产不分割，全归长子。次子去当兵、当教士，或什么都没有。</li>
+          <li><strong>家族共产（fraterna）</strong>：兄弟不分的家产制，个人没有独立财权。</li>
+        </ul>
+
+        <p><strong>用法</strong>：让「逼婚」有账本。父亲不是不爱女儿，是<strong>账上只有一个女儿的钱</strong>。他可以在逼婚前先给她看账——这比吼叫可怕十倍。</p>
+
+        <p><strong>同时给罗密欧一个经济位置</strong>：他是次子或幼子，没有产业，没有职务，<strong>他的「自由」其实是「没有位置」</strong>。这样两个人的困境是同一台机器的两端，而不是「男的自由、女的被压」。</p>
+
+        <h2>三、荣誉层：名声是一种资产</h2>
+
+        <ul>
+          <li><strong>onore</strong>：家族的荣誉是<strong>可被估价、可被侵害、可被赔偿</strong>的东西。它和土地、债权一样，是财产。</li>
+          <li><strong>女性的身体是荣誉的容器</strong>：她的贞洁即家族的信用。所以她不是人，是<strong>抵押品</strong>。</li>
+          <li><strong>决斗文化</strong>：16 世纪意大利决斗成风，有专门的决斗手册（如穆齐奥《论决斗》，1550）。<strong>拒绝挑战者被定为「vil」（卑怯）</strong>——这是社会性死亡。</li>
+          <li><strong>教会的反制</strong>：特伦托会议（1563）禁止决斗，并规定决斗者<strong>不得领受基督教葬礼</strong>。【确证】</li>
+        </ul>
+
+        <p><strong>用法</strong>：你的罗密欧拒战，正好踩在<strong>两套规范的交火点</strong>上：教会撑他，社会杀他。这不是「他勇敢」，是<strong>他被两种正确撕开</strong>。</p>
+
+        <p><strong>以及</strong>：让「和解」也走荣誉的逻辑——<strong>赔款、公证、当众接吻</strong>。荣誉能用钱买回来，这才是它最恐怖的地方。</p>
+
+        <h2>四、宗教层：告解是一套监控系统</h2>
+
+        <ul>
+          <li><strong>1215 年第四次拉特兰会议</strong>规定信徒每年至少告解一次。【确证】告解既是安慰，也是<strong>信息收集</strong>。</li>
+          <li><strong>神父的双重身份</strong>：他是唯一可以合法知道秘密的人，也是唯一必须对秘密作出处置的人。劳伦斯的两难不是性格问题，是<strong>职务问题</strong>。</li>
+          <li><strong>教区登记</strong>：特伦托《Tametsi》（1563）要求婚姻登记与公开预告。【确证】没有登记，就没有证据。</li>
+          <li><strong>禁书目录（1559）与宗教裁判所（1542）</strong>：读写本身可以是罪。</li>
+          <li><strong>英格兰那一层</strong>：1581 年《拒不参加国教法》（罚款）、1585 年《反耶稣会士与神学院司铎法》（身为司铎即叛国）。<strong>在莎士比亚的伦敦，一个劳伦斯神父是要被处死的。</strong></li>
+        </ul>
+
+        <p><strong>用法</strong>：这是你戏里「压抑」的最深处——<strong>告解室里没有安全的话</strong>。朱丽叶对神父说的每一句，都可能被用来对付她。而神父是真心想帮她，这让一切更糟。</p>
+
+        <h2>五、身体层：她的身体不属于她</h2>
+
+        <ul>
+          <li><strong>体液医学</strong>：四液质决定气质，爱情被解释为「血液沸腾」。</li>
+          <li><strong>「处女病」（green sickness / chlorosis）</strong>：16–17 世纪医学文献里真实存在的诊断，专指年轻未婚女子的面色苍白、食欲不振，被认为与<strong>子宫</strong>有关，处方常常就是<strong>结婚</strong>。</li>
+          <li><strong>游走子宫（wandering womb）</strong>的理论仍在流传。</li>
+          <li><strong>生育与死亡</strong>：分娩死亡率极高；初产是贵族女性一生最危险的时刻。</li>
+        </ul>
+
+        <p><strong>用法</strong>：给朱丽叶安排一场<strong>医生诊断</strong>的戏。医生说「这是处女病，结婚就好了」，父亲在旁边点头。<strong>医学、宗教、家族三方在此刻达成一致</strong>，而朱丽叶本人没有发言权。这比任何独白都更能写出「压抑」——<strong>她的身体被三种专业话语同时解释，而每一种解释都通向同一个结论。</strong></p>
+
+        <h2>六、空间层：宅院就是监视器</h2>
+
+        <ul>
+          <li><strong>宅院的物理结构</strong>：临街的高墙、内院、楼层分区（piano nobile）、上锁的花园、钥匙由主母或奶妈掌管。</li>
+          <li><strong>仆人即耳目</strong>：奶妈是全世界最温柔的眼线。</li>
+          <li><strong>宵禁与夜巡</strong>：城市入夜关门、鸣钟、巡逻。夜里上街需要理由。</li>
+          <li><strong>唯一能「公开」的地方是广场（piazza）与教堂</strong>。所以阳台戏其实是在<strong>墙与街之间</strong>——一个法律上不属于任何人的缝隙。</li>
+        </ul>
+
+        <p><strong>用法</strong>：把「压抑」写成<strong>空间的</strong>。让观众看见：她能去的房间有三间，能开的窗有一扇，能见的人有一个。<strong>自由不是被禁止的，是被丈量出来的。</strong></p>
+
+        <p>（顺带一句：维罗纳那个著名的「朱丽叶阳台」是<strong>1936 年</strong>才加上去的，原作里只有窗。【确证】你要历史感，就用窗——窗更窄，也更像牢房。）</p>
+
+        <h2>七、代际层：年轻人是一个没有位置的阶级</h2>
+
+        <p>这一层是你这个改写的<strong>主题引擎</strong>，史料也最硬。</p>
+
+        <ul>
+          <li><strong>晚婚与年龄差</strong>：16 世纪托斯卡纳的档案显示，女性初婚年龄常在十五六岁，男性常在二十七八岁以上（Herlihy &amp; Klapisch-Zuber 的家庭史研究）。【确证，地区有差异】也就是说，<strong>丈夫往往比新娘大十岁以上</strong>，而新郎要等父亲死或分家才有位置。</li>
+          <li><strong>青年帮派</strong>：意大利城邦里的年轻贵族常结成武装团体（brighe / fasci），在节庆、街头、婚礼上出场。<strong>他们不是「叛逆少年」，是有组织的政治力量，但没有正式权力。</strong></li>
+          <li><strong>「青年」作为一个社会范畴</strong>：有精力、有武器、有荣誉感，<strong>没有决策权</strong>。</li>
+        </ul>
+
+        <p><strong>用法</strong>：你的「年轻人有年轻人的时代」这句话，不要让人物直接说，要让它<strong>有社会实体</strong>——让罗密欧和提巴尔特同属一个<strong>青年团体</strong>（同一批在广场上练剑、在节庆里戴面具的人）。他们的冲突不是两个家族的冲突，而是<strong>同一代人内部的分裂</strong>：一个要继承仇恨，一个要拒绝继承。</p>
+
+        <p>这样「上一代的仇恨传给下一代」就不是一句控诉，而是<strong>一场代际内战</strong>。</p>
+
+        <h2>八、英格兰镜像：写戏的那一年</h2>
+
+        <p>这一段能让你的戏有<strong>第二层阴影</strong>。</p>
+
+        <ul>
+          <li><strong>1592–94 年伦敦大瘟疫</strong>，剧场关闭。莎士比亚在这两年写的是长诗《维纳斯与阿多尼斯》《鲁克丽丝受辱记》。<strong>《罗密欧与朱丽叶》正是在瘟疫刚过、剧场重开时写的。</strong>【确证】</li>
+          <li>而剧里恰恰有一处<strong>瘟疫决定结局</strong>：送信的约翰神父因<strong>检疫被扣</strong>，信没送到（第五幕第二场）。【确证】也就是说，<strong>杀死这对恋人的最后一环，是公共卫生制度。</strong></li>
+          <li><strong>反天主教恐慌</strong>：1588 年无敌舰队之后，1590 年代是搜捕司铎最严厉的时期。戏里那个可爱的神父，在伦敦是要上绞架的。</li>
+        </ul>
+
+        <p><strong>用法</strong>：如果你想让「压抑」有当代感，就把瘟疫那条线<strong>做实</strong>——城市有卫生官、有通行证、有封门。<strong>让他们死于一套为了救人而设立的制度</strong>，而不是死于误会。这是最现代、也最不煽情的悲剧形态。</p>
+
+        <h2>九、把「压迫」写成一张装置表</h2>
+
+        <p>这是我建议你下一步做的东西：<strong>每一个压迫都不是一个人，而是一台装置，而每台装置都有一个执行者，而每个执行者都爱她。</strong></p>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>装置</th><th>执行者</th><th>它给出的理由</th><th>它真正要的东西</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>父权同意权</td><td>凯普莱特老爷</td><td>家族存续</td><td>一个可靠的盟友</td></tr>
+              <tr><td>嫁妆经济</td><td>母亲／账房</td><td>体面</td><td>现金</td></tr>
+              <tr><td>告解制度</td><td>劳伦斯</td><td>救你的灵魂</td><td>掌控信息</td></tr>
+              <tr><td>荣誉法</td><td>提巴尔特</td><td>尊严</td><td>威慑</td></tr>
+              <tr><td>医学</td><td>医生</td><td>你的健康</td><td>把她归类</td></tr>
+              <tr><td>卫生法令</td><td>城邦官吏</td><td>公共安全</td><td>可统计的数字</td></tr>
+              <tr><td>教会法</td><td>主教／修院</td><td>圣召</td><td>一份产业</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>这张表的可怕之处在于：没有一格是「恶人」。</strong>每一格都有道理，每一格都能自辩，而它们叠在一起，就压死了两个人。</p>
+
+        <p><strong>这就是「旧社会的压迫」最好的写法——不是有人要害你，是所有人都为你好，而所有人的「好」加起来正好是一条死路。</strong></p>
+
+        <h2>十、三个要避开的坑</h2>
+
+        <ol>
+          <li><strong>别把「旧社会」写成布景。</strong>如果它只是服装、蜡烛和刀剑，那它不压迫任何人。压迫必须<strong>有程序</strong>：签字、登记、判决、诊断、宣告。</li>
+          <li><strong>别让所有人都变成受害者。</strong>一旦人人都可怜，就没有人负责，戏就散了。<strong>压迫必须有受益者</strong>，哪怕受益者本人也很痛苦。</li>
+          <li><strong>别用现代词汇替人物说话。</strong>让他们说「体面」「本分」「圣召」「家声」「公道」——这些词在当时<strong>真的能杀人</strong>。你一换成「自由」「权利」「个性」，时代就漏气了。</li>
+        </ol>
+
+        <hr>
+
+        <p>要不要我下一步把这张<strong>装置表</strong>展开成一页<strong>人物-权力关系图</strong>，标出每条压迫线在哪些场次收口？那张图一画出来，你的五拍结构里哪一拍缺压力，会立刻显形。</p>
+      </div>
+    </article>
+
+    <!-- ============ 7 ============ -->
+    <article class="turn" id="t7">
+      <div class="q">
+        <span class="num">07</span>
+        <span class="label">提问</span>
+        <p>继承人的婚姻凭什么有监护权</p>
+      </div>
+
+      <div class="a">
+        <h2>一句话答案</h2>
+
+        <p>因为在一个<strong>以产业为单位</strong>的社会里，婚姻不是结合，是<strong>产权转让</strong>。继承人不是人，是<strong>权属凭证</strong>。</p>
+
+        <p>继承人的身体决定四件事：<strong>谁拿走嫁妆、谁生下下一代、谁成为盟友、谁管理产业</strong>。这四件事没有一件是私事。所以监护权不是「管孩子」，是<strong>资产管理权</strong>。</p>
+
+        <hr>
+
+        <h2>四层法律依据</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>法源</th><th>依据</th><th>管到什么程度</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>罗马法</strong></td><td>家父权（<em>patria potestas</em>）；《学说汇纂》23.2 论婚姻：婚姻要成立，须<strong>所有当事人及对他们有支配权的人都同意</strong></td><td>家父不同意，家子／家女的婚姻不能成立。后世（尤其帝国晚期）才逐步放宽，允许在家长无理拒绝时成婚</td></tr>
+              <tr><td><strong>日耳曼法</strong></td><td>夫权／监护权（<em>mundium</em>、<em>munt</em>）</td><td>女子从父亲的监护转入丈夫的监护；监护本身是<strong>可转让的财产性权利</strong></td></tr>
+              <tr><td><strong>封建法</strong></td><td>领主对未成年继承人的<strong>监护权与婚姻处置权</strong></td><td>最赤裸的一种：领主有权替被监护人<strong>指定婚姻</strong>；拒绝「同等门第」的婚配要受罚。英国《大宪章》第 6 条才加以限制：继承人婚事<strong>不得贬损门第</strong>，且须先告知近亲</td></tr>
+              <tr><td><strong>教会法</strong></td><td>婚姻的<strong>有效因是当事人同意</strong>（12 世纪以来确立）</td><td>这一层与前三层<strong>直接冲突</strong>：教会说「他们点头就成」，世俗说「家长点头才成」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>重点</strong>：监护权主要不是「教会的规定」，而是<strong>世俗的产权秩序</strong>。教会法反而是限制监护权的那一方。所以你戏里的紧张感来自<strong>两个都合法的权威互相矛盾</strong>。</p>
+
+        <h2>为什么偏偏是「继承人」</h2>
+
+        <p>因为继承人的婚姻是<strong>唯一能在不打仗的情况下重新分配整份产业的事件</strong>。它比诉讼快，比战争便宜。所以控制必然极紧。</p>
+
+        <p>四笔账：</p>
+
+        <ol>
+          <li><strong>嫁妆（dos）</strong>：一笔从家族产业里切出去的钱。付多了，家道中落；付少了，嫁不出去。</li>
+          <li><strong>血统与继承顺序</strong>：婚姻决定<strong>下一个继承人是谁</strong>。所以婚姻是继承法的延伸。</li>
+          <li><strong>联盟</strong>：婚姻是条约。两家结亲等于两家结盟，能换来军事支持、贸易通道、法庭上的票。</li>
+          <li><strong>产业管理</strong>：监护人正在<strong>代管</strong>这份产业。继承人若与一个会来查账的人结婚，监护人自己的账就要被翻出来。</li>
+        </ol>
+
+        <p><strong>第 4 条最容易写出好戏</strong>：监护人阻挠婚事，真正原因不是「门第」，而是「怕新媳妇／新女婿查他的账」。这是<strong>有法律依据的私心</strong>，比纯粹的坏人可怕得多。</p>
+
+        <h2>真正执行的，不是国法，是「家法」</h2>
+
+        <p>这一点很关键，很多改写都写错了。</p>
+
+        <p><strong>法律往往不管，家族自己立法管。</strong></p>
+
+        <ul>
+          <li><strong>限嗣继承（fideicommissum）的附加条款</strong>：遗嘱里写明「本产业之继承人，非经族中长辈同意不得婚配，违者丧失继承权」。这是<strong>私法</strong>，不是公法——但比公法更硬，因为它直接剥夺财产。</li>
+          <li><strong>家族规约（statuti di famiglia）</strong>：意大利贵族家族常用，规定婚配须经家族会议。</li>
+          <li><strong>账房与钥匙</strong>：即使法律上他已成年，<strong>钱在别人手里</strong>。</li>
+          <li><strong>神父的配合</strong>：没有预告、没有见证，神父不敢主持。特伦托《Tametsi》（1563）之后，<strong>秘密婚姻在天主教地区直接无效</strong>——这就把最后的漏洞堵死了。</li>
+        </ul>
+
+        <p><strong>所以，「凭什么」的最终答案是：因为家族把这条规则写进了遗嘱和账本，而国家默认了。</strong></p>
+
+        <h2>但它不是绝对的：五个真实漏洞</h2>
+
+        <p>这些才是你戏里的武器，因为压迫必须有缝隙，人物才有得选。</p>
+
+        <ol>
+          <li><strong>同意是婚姻的有效要件</strong>。<strong>受胁迫的婚姻无效</strong>。所以「逼婚」在法律上可以变成「<strong>这桩婚姻根本不成立</strong>」。朱丽叶若懂这一条，她就有一张牌。</li>
+          <li><strong>《大宪章》第 6 条</strong>：不得「贬损门第」地嫁出继承人。这条给了贵族一个<strong>拒绝不合理婚配</strong>的合法理由。</li>
+          <li><strong>成年年龄</strong>：罗马法 25 岁（<em>cura minorum</em>），英国 21 岁。成年之后，监护权<strong>自动终止</strong>。所以「监护人」这个身份有<strong>倒计时</strong>。</li>
+          <li><strong>教会法庭</strong>：婚姻案件归<strong>主教法庭</strong>管，不归世俗法庭。所以存在<strong>两个法庭</strong>，当事人可以挑选对自己有利的。</li>
+          <li><strong>寡妇产（dower／dos）</strong>：妻子对亡夫产业有法定份额。所以「婚姻」对女方并非完全无补偿。</li>
+        </ol>
+
+        <p><strong>用法</strong>：让朱丽叶或神父<strong>知道其中一条</strong>，并且<strong>用错</strong>。比如她知道「受胁迫可无效」，于是以为只要当众否认就能脱身——结果发现世俗法庭根本不管圣事效力。<strong>知道法律而用不上，比不知道更痛。</strong></p>
+
+        <h2>三种监护人模型，选哪个决定戏的性质</h2>
+
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr><th>模型</th><th>谁在管</th><th>戏变成什么</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>父亲</td><td>家父权</td><td>家庭伦理悲剧：爱与权威</td></tr>
+              <tr><td>叔伯／族中长辈（家族共产制）</td><td>家族会议</td><td>政治剧：她被一整个议会管着，父亲只是其中一票</td></tr>
+              <tr><td>领主／城邦（封建监护或公权代管）</td><td>亲王／威尼斯执政官</td><td>制度剧：婚姻成为<strong>公共行政事务</strong>，最冷、最现代</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>我建议选第二种或第三种</strong>，因为第一种已经被写烂了，而且它把压迫缩成「一个坏父亲」；选第二、三种，压迫才是<strong>结构</strong>。</p>
+
+        <p>第三种还有额外好处：<strong>一旦婚姻变成公共事务，你的「公审」那一场就有了天然的管辖依据</strong>——不是亲王多管闲事，而是<strong>这桩婚姻本来就在他的管辖范围内</strong>。</p>
+
+        <h2>落到你的人物上，一句话</h2>
+
+        <blockquote>
+          <p><strong>监护权的实质是：谁有权决定这份产业的下一任主人。</strong><br>
+          所以朱丽叶真正被争夺的不是她的爱情，是<strong>她作为「接口」的价值</strong>——她连接两笔财产、两个家族、两份继承。</p>
+        </blockquote>
+
+        <p>写这一条时，注意一个细节：<strong>她是女儿，没有继承权，只有嫁妆。所以她对家族的价值是「一次性」的</strong>——用掉就没有了。这解释了她父亲的急躁：他不是急于嫁女儿，他是急于<strong>变现</strong>。</p>
+
+        <p>这也是你整部戏最冷的一句台词的来源，比如：</p>
+
+        <blockquote>
+          <p>「你不是我的女儿。你是我这一笔还没结清的账。」</p>
+        </blockquote>
+
+        <hr>
+
+        <p>要不要我把这套「监护权—财产—婚姻」的法理，做成一张<strong>谁有权在婚书上签字</strong>的权限图？一画出来，你会发现你的戏里其实<strong>只有两三个人真正有签字权</strong>，而其他所有人（包括朱丽叶）都只是在场。那一张图，就是这个故事的权力地形。</p>
+      </div>
+    </article>
+
 
   </main>
 
-  <footer class="page">
-    <span>对话整理 · 单文件 HTML · 可离线打开</span>
+  <footer>
+    <span>对话记录 · 单文件 HTML · 可离线打开</span>
     <span>2026-12-11</span>
   </footer>
 
